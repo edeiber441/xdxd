@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel Privado | Autolujos Valledupar</title>
+  <link rel="icon" type="image/png" href="assets/media/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <div class="admin-brand">
+        <img src="assets/media/logo-official.png" alt="Autolujos Valledupar" width="52" height="40">
+        <div>
+          <span class="admin-title">Panel Administrativo</span>
+          <span class="admin-status-badge" id="admin-conn-status">Verificando conexión...</span>
+        </div>
+      </div>
+
+      <div class="admin-header-actions">
+        <a href="/" class="btn btn-outline btn-sm">Ver sitio público</a>
+        <button type="button" id="admin-logout-btn" class="btn btn-ghost-accent btn-sm" hidden>Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Pantalla Login -->
+    <section id="admin-login-view" class="admin-login-card">
+      <span class="section-kicker">Acceso Privado</span>
+      <h1 class="display-title" style="font-size: 1.8rem; margin-bottom: 8px;">Iniciar sesión en el taller</h1>
+      <p class="section-subtitle" style="margin-top: 0; margin-bottom: 20px;">
+        Gestiona productos, compatibilidad por vehículo, referencias internas privadas y casos Antes / Después.
+      </p>
+
+      <form id="admin-login-form" class="admin-form">
+        <div class="field-group">
+          <label class="field-label" for="login-email">Correo de administrador</label>
+          <input id="login-email" class="field-input" type="email" required autocomplete="email" placeholder="purrinmateo999@gmail.com">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="login-password">Contraseña</label>
+          <input id="login-password" class="field-input" type="password" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+
+        <div id="login-error" class="admin-alert is-error" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-block">Ingresar al panel</button>
+      </form>
+    </section>
+
+    <!-- Dashboard Autenticado -->
+    <section id="admin-dashboard-view" hidden>
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab" data-admin-tab="products" aria-selected="true">Productos (<span id="count-products">0</span>)</button>
+        <button type="button" class="admin-tab" data-admin-tab="vehicles" aria-selected="false">Vehículos (<span id="count-vehicles">0</span>)</button>
+        <button type="button" class="admin-tab" data-admin-tab="before-after" aria-selected="false">Antes / Después (<span id="count-ba">0</span>)</button>
+      </div>
+
+      <!-- TAB 1: PRODUCTOS -->
+      <div class="admin-panel" id="panel-products">
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <input id="admin-prod-search" class="field-input" type="search" placeholder="Buscar por nombre, SKU o marca...">
+            <select id="admin-prod-cat" class="field-input vf-select">
+              <option value="all">Todas las categorías</option>
+            </select>
+          </div>
+          <button type="button" id="btn-new-product" class="btn btn-primary btn-sm">+ Nuevo producto</button>
+        </div>
+
+        <div class="admin-list" id="admin-products-list"></div>
+      </div>
+
+      <!-- TAB 2: VEHÍCULOS -->
+      <div class="admin-panel" id="panel-vehicles" hidden>
+        <div class="admin-toolbar">
+          <input id="admin-veh-search" class="field-input" type="search" placeholder="Buscar marca o modelo...">
+          <button type="button" id="btn-new-vehicle" class="btn btn-primary btn-sm">+ Nuevo vehículo</button>
+        </div>
+        <div class="admin-list" id="admin-vehicles-list"></div>
+      </div>
+
+      <!-- TAB 3: ANTES / DESPUÉS -->
+      <div class="admin-panel" id="panel-before-after" hidden>
+        <div class="admin-toolbar">
+          <p class="section-subtitle" style="margin:0;">Casos reales mostrados en el comparador interactivo de la portada.</p>
+          <button type="button" id="btn-new-ba" class="btn btn-primary btn-sm">+ Nuevo Antes / Después</button>
+        </div>
+        <div class="admin-list" id="admin-ba-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Genérico -->
+  <dialog id="admin-modal" class="admin-modal">
+    <div class="admin-modal-head">
+      <h2 id="admin-modal-title" class="display-title" style="font-size: 1.35rem;">Editar</h2>
+      <button type="button" id="admin-modal-close" class="btn btn-outline btn-sm" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="admin-modal-body" class="admin-modal-body"></div>
+  </dialog>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
